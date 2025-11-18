@@ -1,0 +1,460 @@
+/* ================================================
+   IMPORTS
+================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* ================================================
+   CONFIGURACIÓN GLOBAL
+================================================ */
+:host {
+  display: block;
+  height: 100vh;
+  background: radial-gradient(circle at center, #0a0a0f 0%, #000 100%);
+  color: #00ffff;
+  font-family: 'Courier New', monospace;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* ================================================
+   VARIABLES DE COLOR Y EFECTOS
+================================================ */
+:root {
+  --color-fondo: #030a14;
+  --color-primario: #00ffff;
+  --color-secundario: #0077ff;
+  --color-texto: #e0f7fa;
+  --neon-brillo: 0 0 5px #00ffff, 0 0 20px #00ffff, 0 0 40px #0077ff;
+}
+
+/* ================================================
+   CONTENEDOR PRINCIPAL
+================================================ */
+.binario-container {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--color-texto);
+  background: radial-gradient(circle at center, #020b16 0%, #000 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-x: hidden;
+  position: relative;
+  padding-bottom: 4rem;
+}
+
+.binario-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 255, 0.05),
+    rgba(0, 255, 255, 0.05) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  animation: scan 6s linear infinite;
+  pointer-events: none;
+}
+
+/* ================================================
+   PANELES Y TERMINALES
+================================================ */
+.panel-principal {
+  text-align: center;
+  margin: 3rem auto;
+  width: 85%;
+  max-width: 850px;
+  background: rgba(0, 15, 30, 0.6);
+  border: 2px solid var(--color-primario);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  animation: glowPulse 4s infinite alternate ease-in-out;
+}
+
+.terminal {
+  text-align: left;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--color-secundario);
+  border-radius: 12px;
+  padding: 1.8rem;
+  margin: 1.5rem 0 2.2rem 0;
+  font-size: 1rem;
+  box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* Subterminales: mini secciones dentro de práctica */
+.mini-section {
+  border-color: #0099ff;
+  background: rgba(0, 25, 50, 0.45);
+}
+
+.mini-section h3 {
+  text-align: center;
+  color: var(--color-primario);
+  text-shadow: var(--neon-brillo);
+  margin-bottom: 1.2rem;
+}
+
+/* ================================================
+   TEXTOS Y TITULOS
+================================================ */
+.titulo {
+  font-size: 2.4rem;
+  color: var(--color-primario);
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+  text-shadow: var(--neon-brillo);
+  letter-spacing: 2px;
+}
+
+.texto-terminal {
+  opacity: 0;
+  animation: aparecer 2s forwards;
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff;
+  font-family: 'Courier New', monospace;
+}
+
+.delay1 { animation-delay: 1s; }
+.delay2 { animation-delay: 2s; }
+
+/* ================================================
+   INPUTS
+================================================ */
+.input-binario {
+  width: 100%;
+  max-width: 250px;
+  padding: 0.6rem 0.8rem;
+  margin: 10px 0 15px 0;
+  border: 1px solid var(--color-secundario);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--color-primario);
+  text-align: center;
+  font-size: 1.1rem;
+  outline: none;
+  transition: 0.3s;
+}
+.input-binario:focus {
+  box-shadow: 0 0 10px var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+/* ================================================
+   BOTONES
+================================================ */
+.botones-panel {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  font-family: 'Orbitron', sans-serif;
+  background: transparent;
+  color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+  padding: 10px 28px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.btn:hover::before {
+  transform: translateX(100%);
+}
+
+.btn:hover {
+  color: #fff;
+  border-color: #00ffff;
+  text-shadow: var(--neon-brillo);
+  box-shadow: var(--neon-brillo);
+}
+
+/* ================================================
+   MINI EJERCICIOS
+================================================ */
+.mini-ejercicio {
+  margin: 1.2rem 0;
+  text-align: center;
+}
+
+.mini-botones {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 10px 0;
+}
+
+.bits-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.bits-toggle .btn.activo {
+  background: rgba(0, 255, 255, 0.3);
+  box-shadow: 0 0 10px #00ffff;
+}
+
+.mensaje {
+  color: var(--color-texto);
+  text-align: center;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+/* ================================================
+   VISUALIZADOR DE BITS
+================================================ */
+.visualizador-bits {
+  margin-top: 1rem;
+  text-align: center;
+  color: var(--color-primario);
+}
+
+.bits-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.bit-box {
+  border: 1px solid var(--color-secundario);
+  padding: 8px;
+  width: 45px;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: rgba(0, 255, 255, 0.05);
+  transition: all 0.3s;
+}
+
+.bit-box.activo {
+  background: rgba(0, 255, 255, 0.25);
+  box-shadow: 0 0 10px #00ffff;
+}
+
+/* ================================================
+   TIPS / AYUDA
+================================================ */
+.tips-binario {
+  margin-top: 1.5rem;
+  background: rgba(0, 255, 255, 0.05);
+  border-left: 3px solid var(--color-primario);
+  padding: 1rem 1.2rem;
+  font-size: 0.95rem;
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+.tips-binario ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tips-binario li::before {
+  content: '>';
+  margin-right: 6px;
+  color: var(--color-secundario);
+}
+
+/* ================================================
+   FOOTER
+================================================ */
+.footer {
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 1px;
+  border-top: 1px solid rgba(0,255,255,0.2);
+  background: rgba(0,0,0,0.3);
+}
+
+/* ================================================
+   RELATO / SECCIÓN EDUCATIVA
+================================================ */
+.relato-container {
+  background: rgba(0, 20, 35, 0.35);
+  border: 2px solid var(--color-secundario);
+  border-radius: 18px;
+  padding: 2rem;
+  margin: 2rem auto;
+  width: 85%;
+  max-width: 900px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 1s ease-out;
+}
+
+.relato-titulo {
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  color: var(--color-primario);
+  font-size: 2rem;
+  text-shadow: var(--neon-brillo);
+  margin-bottom: 1.4rem;
+}
+
+.relato-texto {
+  font-family: 'Courier New', monospace;
+  font-size: 1.05rem;
+  color: var(--color-texto);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.formula {
+  color: var(--color-primario);
+  font-weight: bold;
+  text-shadow: 0 0 8px var(--color-primario);
+}
+
+/* ================================================
+   TABLA BINARIA
+================================================ */
+
+.tabla-binario {
+  width: 85%;
+  max-width: 900px;
+  margin: 2rem auto;
+  background: rgba(0, 10, 20, 0.4);
+  border-radius: 15px;
+  padding: 1.5rem;
+  border: 2px solid var(--color-primario);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.25);
+  animation: fadeIn 1.5s ease-out;
+}
+
+.tabla-binario table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Orbitron', sans-serif;
+  color: var(--color-texto);
+}
+
+.tabla-binario th {
+  padding: 12px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  background: rgba(0, 255, 255, 0.15);
+  border-bottom: 2px solid var(--color-primario);
+  color: var(--color-primario);
+  text-shadow: var(--neon-brillo);
+}
+
+.tabla-binario td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.tabla-binario tr:last-child td {
+  border-bottom: none;
+}
+
+.activo {
+  font-size: 1.4rem;
+  color: var(--color-primario);
+  text-shadow: 0 0 10px var(--color-primario);
+}
+
+.inactivo {
+  font-size: 1.4rem;
+  color: #cccccc;
+  opacity: 0.6;
+}
+
+.nota {
+  margin-top: 1rem;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  color: var(--color-texto);
+  font-size: 0.95rem;
+}
+
+/* Mini animación al pasar el cursor */
+.tabla-binario tr:hover td {
+  background: rgba(0, 255, 255, 0.05);
+  transition: 0.3s ease;
+}
+
+
+/* ================================================
+   ANIMACIONES
+================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 15px rgba(0, 255, 255, 0.15); }
+  100% { box-shadow: 0 0 30px rgba(0, 255, 255, 0.35); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scan {
+  from { transform: translateY(0); }
+  to { transform: translateY(10px); }
+}
+/* === EFECTOS VISUALES DE RETROALIMENTACIÓN === */
+.flash-correcto {
+  animation: flashVerde 0.8s ease-in-out;
+}
+
+.flash-incorrecto {
+  animation: flashRojo 0.8s ease-in-out;
+}
+
+@keyframes flashVerde {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(0, 255, 100, 0.3);
+    border-color: rgba(0, 255, 100, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(0, 255, 100, 0.9);
+    border-color: #00ff66;
+  }
+}
+
+@keyframes flashRojo {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 80, 80, 0.3);
+    border-color: rgba(255, 80, 80, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(255, 0, 0, 0.9);
+    border-color: #ff3333;
+  }
+}
+
+

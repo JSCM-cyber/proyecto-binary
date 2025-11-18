@@ -1,0 +1,203 @@
+<div class="binario-container">
+
+  <!-- === NIVEL 1: INTRODUCCIÓN === -->
+  <div *ngIf="nivelActual === 1" class="panel-principal">
+    <div class="terminal intro">
+      <p class="texto-terminal">> Bienvenido a <strong>Bitmind ⚙️</strong></p>
+      <p class="texto-terminal delay1">
+        > Aprende cómo las computadoras usan 0 y 1 para representar información.
+      </p>
+      <p class="texto-terminal delay2">
+        > Descubre cómo cada número binario se convierte en su equivalente decimal.
+      </p>
+    </div>
+
+    <div class="botones-panel">
+      <button class="btn" (click)="siguienteNivel()">Comenzar práctica ▶</button>
+    </div>
+  </div>  
+
+  <!-- === NIVEL 2: PRÁCTICA === -->
+  <div *ngIf="nivelActual === 2" class="panel-principal">
+    <h2 class="titulo">Conversor Binario ↔ Decimal</h2>
+
+    <div class="terminal">
+      <label for="binario"><strong>Escribe un número binario:</strong></label>
+      <input id="binario" type="text"
+             [(ngModel)]="binario"
+             maxlength="8"
+             (ngModelChange)="convertirADecimal()"
+             placeholder="Ejemplo: 1010"
+             class="input-binario">
+
+      <!-- VISUALIZADOR DE BITS -->
+      <div class="visualizador-bits" *ngIf="binario">
+        <p>Desglose del número binario:</p>
+        <div class="bits-container">
+          <div *ngFor="let bit of binario.split('').reverse(); let i = index"
+               class="bit-box"
+               [class.activo]="bit === '1'">
+            {{bit}}<br><small>2^{{i}}</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultado -->
+      <p *ngIf="decimal !== null && !isNaN(decimal)">
+        <em>{{ expresionBinaria() }} = {{ decimal }}</em>
+      </p>
+      <p *ngIf="isNaN(decimal)">❌ Solo se permiten 0 y 1</p>
+    </div>
+
+    <!-- === MINI EJERCICIOS === -->
+    <div class="terminal mini-section">
+      <h3>🧩 Mini ejercicios</h3>
+
+      <!-- Ejercicio 1 -->
+      <div class="mini-ejercicio">
+        <p>¿Qué bit representa el valor 16 en <strong>10100</strong>?</p>
+        <div class="mini-botones">
+          <button class="btn" (click)="evaluarBit(2)">Posición 2</button>
+          <button class="btn" (click)="evaluarBit(4)">Posición 4</button>
+        </div>
+        <p class="mensaje">{{ mensajeMini1 }}</p>
+      </div>
+
+      <!-- Ejercicio 2 -->
+      <div class="mini-ejercicio">
+        <p>Activa los bits que sumen 5:</p>
+        <div class="bits-toggle">
+          <button *ngFor="let b of bitsSeleccionables; let i=index"
+                  class="btn"
+                  [class.activo]="b.activo"
+                  (click)="toggleBit(i)">
+            {{b.valor}}
+          </button>
+        </div>
+        <p class="mensaje">{{ mensajeMini2 }}</p>
+      </div>
+    </div>
+
+    <!-- === TRUCOS === -->
+    <div class="tips-binario">
+      <h3>💡 Trucos rápidos:</h3>
+      <ul>
+        <li>2³ = 8 → el cuarto bit desde la derecha vale 8.</li>
+        <li>Los bits activos suman sus potencias de 2.</li>
+        <li>1010 = 8 + 2 = 10.</li>
+      </ul>
+    </div>
+
+    <!-- Botones -->
+    <div class="botones-panel">
+      <button class="btn" (click)="iniciarDesafio()">Ir al desafío 🚀</button>
+      <button class="btn" (click)="reiniciarJuego()">Volver al inicio ⬅</button>
+      <button class="btn" (click)="nivelActual = 4">Binario: origen ✨</button>
+    </div>
+  </div>
+
+  
+
+  <!-- === NIVEL 3: DESAFÍO === -->
+  <div *ngIf="nivelActual === 3" class="panel-principal">
+    <h2 class="titulo">Desafío Binario ⚡</h2>
+
+    <div *ngIf="!juegoTerminado" class="terminal">
+      <p>Convierte el número decimal <strong>{{ numeroDesafio }}</strong> a binario:</p>
+      <input type="text"
+             [(ngModel)]="respuestaUsuario"
+             placeholder="Tu respuesta..."
+             class="input-binario">
+      <button class="btn" (click)="verificarRespuesta()">Verificar</button>
+
+      <p class="mensaje">{{ mensajeDesafio }}</p>
+      <p>Puntaje: {{ puntaje }}/{{ totalPreguntas }}</p>
+    </div>
+
+    <div *ngIf="juegoTerminado" class="terminal">
+      <h3>🎉 ¡Desafío completado!</h3>
+      <p>Tu puntaje final: <strong>{{ puntaje }}/{{ totalPreguntas }}</strong></p>
+    </div>
+
+    <div class="botones-panel">
+      <button class="btn" (click)="reiniciarJuego()">Volver al inicio ⬅</button>
+    </div>
+  </div>
+
+  <!-- === NIVEL 4 === -->
+<div *ngIf="nivelActual === 4" class="panel-principal">
+  <h2 class="titulo">Comienzo</h2>
+
+  <!-- === RELATO EDUCATIVO === -->
+<div class="relato-container">
+  <h2 class="relato-titulo">🏺 El escriba que hacía “componentes” sin saberlo</h2>
+
+  <p class="relato-texto">
+    Imagina a un joven escriba llamado <strong>Nefru</strong>, sentado frente a un papiro lleno de números.
+    Su maestro le pide multiplicar un número enorme, y Nefru hace algo muy moderno:
+  </p>
+
+  <p class="relato-texto">
+    👉 <strong>Descompone el número en partes más simples</strong>, igual que descomponemos una función
+    multivariable en componentes:
+    <span class="formula">f(x, y) = f<sub>x</sub> + f<sub>y</sub></span>.
+  </p>
+
+  <p class="relato-texto">
+    Así es: sin saberlo, Nefru estaba aplicando una idea muy parecida a cómo hoy analizamos funciones multivariables.
+  </p>
+</div>
+
+<!-- === TABLA BINARIA === -->
+<div class="tabla-binario">
+  <table>
+    <thead>
+      <tr>
+        <th>Potencia de 2</th>
+        <th>Valor</th>
+        <th>“Activo”</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2<sup>0</sup></td>
+        <td>1</td>
+        <td class="activo">🔵</td>
+      </tr>
+      <tr>
+        <td>2<sup>1</sup></td>
+        <td>2</td>
+        <td class="activo">🔵</td>
+      </tr>
+      <tr>
+        <td>2<sup>2</sup></td>
+        <td>4</td>
+        <td class="activo">🔵</td>
+      </tr>
+      <tr>
+        <td>2<sup>3</sup></td>
+        <td>8</td>
+        <td class="inactivo">⚪</td>
+      </tr>
+      <tr>
+        <td>2<sup>4</sup></td>
+        <td>16</td>
+        <td class="activo">🔵</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="nota">
+    Nefru marcaba “activo” 🔵 cuando necesitaba usar ese valor y apagado ⚪ cuando no.
+  </p>
+</div>
+
+
+  <div class="botones-panel">
+    <button class="btn" (click)="reiniciarJuego()">Volver al inicio ⬅</button>
+  </div>
+
+  <footer class="footer">
+    © 2025 Proyecto Binario Futurista — Aprende jugando 💻
+  </footer>
+</div>
